@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduQuiz</title>
+    <link rel="stylesheet" href="./css/base.css" />
+   <link rel="icon" type="image/png" href="assets/images/icons/favicon/favicon.png" sizes="any">
+  </head>
+  <body>
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__mark">E<span>Q</span></div>
+      <div class="preloader__line"><span></span></div>
+    </div>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="app-header" aria-label="Cabeçalho do EduQuiz">
+        <button class="brand" type="button" data-action="home" aria-label="Ir para o início">
+          <span class="brand__mark">E</span>
+          <span class="brand__copy">
+            <strong>EduQuiz</strong>
+            <small>Seu espaço de descobertas</small>
+          </span>
+        </button>
+        <div class="header-actions">
+          <button class="header-button theme-toggle" type="button" id="theme-toggle"
+            aria-label="Ativar tema escuro" title="Ativar tema escuro">
+            <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+            <span class="header-button__text" title="Tema escuro ">Tema escuro</span>
+          </button>
+          <button class="header-button settings-toggle" type="button" id="settings-toggle"
+            aria-expanded="false" aria-controls="settings-panel">
+            <span aria-hidden="true">☷</span>
+            <span class="header-button__text" title="Ajustes">Ajustes</span>
+          </button>
+          <button class="header-button gamification-toggle" type="button" id="gamification-toggle"
+            aria-label="Ocultar recompensas">
+            <span class="header-button__text" title="Ocultar recompensas">Ocultar recompensas</span>
+          </button>
+          <button class="header-button header-button--icon" type="button" data-action="back" aria-label="Voltar" hidden>
+            <span aria-hidden="true">←</span>
+            <span class="header-button__text" title="Voltar">Voltar</span>
+          </button>
+        </div>
+      </header>
+
+      <aside class="gamification-summary" id="gamification-summary" aria-label="Resumo de recompensas">
+        <div class="xp-progress-card">
+          <div class="xp-progress-card__header">
+            <span id="xp-summary">0 XP</span>
+            <span id="level-summary">Nível pendente</span>
+          </div>
+          <div class="xp-progress-track"
+            id="xp-progress-track"
+            role="progressbar"
+            aria-label="XP acumulado"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0">
+            <span class="xp-progress-fill" id="xp-progress-fill"></span>
+          </div>
+        </div>
+        <span class="medal-summary" id="medal-summary" hidden>Medalha conquistada</span>
+      </aside>
+      <p class="storage-status" id="storage-status" role="status" aria-live="polite"></p>
+      <div class="settings-panel" id="settings-panel" hidden>
+        <section class="preference-controls" aria-label="Preferências de uso">
+          <fieldset class="preference-field" id="timer-duration" title="cronômetro">
+            <legend>Cronômetro</legend>
+            <div class="segmented-control" role="radiogroup" aria-label="Duração do cronômetro">
+              <button type="button" role="radio" data-value="30" aria-checked="false">30s</button>
+              <button type="button" role="radio" data-value="60" aria-checked="true">60s</button>
+              <button type="button" role="radio" data-value="120" aria-checked="false">120s</button>
+              <button type="button" role="radio" data-value="off" aria-checked="false">Off</button>
+            </div>
+          </fieldset>
+          <fieldset class="preference-field" id="text-size"  title="Ajuste de tamanho">
+            <legend>Texto</legend>
+            <div class="segmented-control text-size-control" role="radiogroup" aria-label="Tamanho do texto">
+              <button type="button" role="radio" data-value="normal" aria-checked="true">Normal</button>
+              <button type="button" role="radio" data-value="large" aria-checked="false">Grande</button>
+            </div>
+          </fieldset>
+          <label>
+            <input id="reduce-motion" type="checkbox" />
+            Reduzir animações
+          </label>
+          <label>
+            <input id="high-contrast" type="checkbox" />
+            Alto contraste
+          </label>
+          <label>
+            <input id="sound-enabled" type="checkbox" />
+            Sons opcionais
+          </label>
+        </section>
+        <section class="backup-controls" aria-label="Backup do progresso">
+          <button class="secondary-button" type="button" id="export-backup" title="Exportar backup">
+            Exportar backup
+          </button>
+          <label class="secondary-button backup-import-label" for="import-backup" title="Importar backup">
+            Importar backup
+          </label>
+          <input id="import-backup" type="file" accept="application/json,.json" hidden />
+        </section>
+      </div>
+
+      <section class="screen is-active" id="home-screen" aria-labelledby="home-title">
+        <div class="welcome-card">
+          <p class="eyebrow">EduQuiz</p>
+          <h1 id="home-title">Aprender também pode ser divertido</h1>
+          <p>Escolha uma disciplina para ver os capítulos disponíveis.</p>
+          <button class="primary-button" type="button" data-action="disciplines">
+            Escolher disciplina
+          </button>
+        </div>
+      </section>
+
+      <section class="screen" id="disciplines-screen" aria-labelledby="disciplines-title" hidden>
+        <div class="screen-heading">
+          <p class="eyebrow">Comece por aqui</p>
+          <h1 id="disciplines-title">Escolha uma disciplina</h1>
+        </div>
+        <div class="discipline-grid" id="discipline-grid"></div>
+      </section>
+
+      <section class="screen" id="chapters-screen" aria-labelledby="chapters-title" hidden>
+        <div class="screen-heading">
+          <p class="eyebrow" id="chapters-discipline">Disciplina</p>
+          <h1 id="chapters-title">Mapa de capítulos</h1>
+          <button class="secondary-button" type="button" id="diagnostic-button">
+            Fazer diagnóstico
+          </button>
+        </div>
+        <div class="progress-summary" aria-label="Progresso da disciplina">
+          <span id="progress-label">0 de 2 capítulos aprovados</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="chapter-list" id="chapter-list"></div>
+      </section>
+
+      <section class="screen" id="question-screen" aria-labelledby="question-title" hidden>
+        <div class="question-card">
+          <div class="question-meta">
+            <span id="question-category">Prévia da interface</span>
+            <span id="question-progress">Questão —</span>
+          </div>
+          <h1 id="question-title">Tela de questão</h1>
+          <div class="timer-row">
+            <span id="practice-timer" role="timer">60 segundos</span>
+            <button class="secondary-button timer-pause" type="button">Pausar</button>
+          </div>
+          <p id="question-copy">
+            Este é um espaço reservado para uma futura questão de demonstração.
+            Nenhuma pergunta ou alternativa foi definida neste dia.
+          </p>
+          <div class="answer-list" aria-label="Alternativas provisórias">
+            <button type="button" disabled>Alternativa A</button>
+            <button type="button" disabled>Alternativa B</button>
+            <button type="button" disabled>Alternativa C</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="diagnostic-screen" aria-labelledby="diagnostic-title" hidden>
+        <div class="question-card">
+          <div class="question-meta">
+            <span>Diagnóstico provisório — não revisado</span>
+            <span id="diagnostic-progress">Questão —</span>
+          </div>
+          <h1 id="diagnostic-title">Diagnóstico inicial</h1>
+          <div class="timer-row">
+            <span id="diagnostic-timer" role="timer">60 segundos</span>
+            <button class="secondary-button timer-pause" type="button">Pausar</button>
+          </div>
+          <p id="diagnostic-copy">Escolha uma alternativa.</p>
+          <div class="answer-list" id="diagnostic-answer-list"></div>
+          <div class="diagnostic-result" id="diagnostic-result" hidden></div>
+        </div>
+      </section>
+
+      <section class="screen" id="assessment-screen" aria-labelledby="assessment-title" hidden>
+        <div class="question-card">
+          <div class="question-meta">
+            <span id="assessment-category">Avaliação provisória — não revisada</span>
+            <span id="assessment-progress">Questão —</span>
+          </div>
+          <h1 id="assessment-title">Avaliação oficial provisória</h1>
+          <div class="timer-row">
+            <span id="assessment-timer" role="timer">60 segundos</span>
+            <button class="secondary-button timer-pause" type="button">Pausar</button>
+          </div>
+          <p id="assessment-copy">Escolha uma alternativa.</p>
+          <div class="answer-list" id="assessment-answer-list"></div>
+          <div class="diagnostic-result" id="assessment-result" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/data/questions.js"></script>
+    <script src="./js/engine/diagnostic-engine.js"></script>
+    <script src="./js/engine/adaptive-difficulty.js"></script>
+    <script src="./js/engine/assessment-engine.js"></script>
+    <script src="./js/progress/xp-engine.js"></script>
+    <script src="./js/progress/level-engine.js"></script>
+    <script src="./js/progress/unlock-engine.js"></script>
+    <script src="./js/storage/storage.js"></script>
+    <script src="./js/storage/backup-export.js"></script>
+    <script src="./js/storage/backup-import.js"></script>
+    <script src="./js/ui/timer.js"></script>
+    <script src="./js/engine/quiz-engine.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
